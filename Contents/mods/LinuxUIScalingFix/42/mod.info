@@ -1,0 +1,6 @@
+name=Linux UI Scaling Fix
+id=LinuxUIScalingFix
+author=Nick
+description=Fixes the UI starting too small on Linux when Font Size is set to "Scale with window height". When the main menu first appears at its real size, the mod reloads Lua once, the same reload that toggling a mod or a video setting triggers.
+modversion=1.0.0
+versionMin=42.0
