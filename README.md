@@ -61,7 +61,7 @@ When it works, `~/Zomboid/console.txt` contains a line like:
 ## Known issues the mod doesn't fix
 
 - **The game starts minimized on KDE.** The game hides its window, switches it to fullscreen, then shows it again. Under KWin that briefly takes focus away from the window, and GLFW minimizes any fullscreen window that loses focus. Click the game in the taskbar to bring it back. Fixing this needs a change to the game's Java code, which a Lua mod can't make.
-- **`-Dzomboid.wayland=1` doesn't help.** When the game's window calls were replayed on native Wayland under KWin, the window stayed hidden after the fullscreen switch. With several monitors, GLFW also picks the first one rather than your primary, because Wayland has no primary monitor.
+- **Don't launch with `-Dzomboid.wayland=1`.** It switches the game to native Wayland, but on KDE Plasma 6.8 the game's window never appears: you can hear the main menu but not see it. The game hides its window around the fullscreen switch and shows it again, and on Wayland the window never comes back. Even if it did, GLFW would put it on the first monitor rather than your primary (Wayland has no primary monitor), the game couldn't position its window, and it would still start at 640x480. Tested on Build 42.22.2.
 
 ## Notes
 
