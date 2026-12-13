@@ -4,7 +4,7 @@ A Project Zomboid (Build 42) mod for Linux. It fixes the UI starting too small w
 
 ## The bug
 
-When the game starts in fullscreen on Linux, it asks for the screen's resolution, then reads the window size back before the window manager has finished resizing it. For the whole loading screen the game believes the screen is **640x480**. The log shows it:
+At startup the game creates its window at 640x480, switches it to fullscreen, and immediately reads the window size to set up the screen for the whole loading phase. The size it reads is a cached value that only updates when the game processes window events, which it hasn't done yet at that point. So on Linux the game loads believing the screen is **640x480**. The log shows it:
 
 ```
 Display mode changed to 640x480 freq=180 fullScreen=true.
@@ -19,6 +19,18 @@ Screen resolution changed from 640x480 to 2560x1440 fullScreen=true.
 ```
 
 It never rebuilds the UI, though, so everything stays small. Toggling a mod or applying a video setting reloads Lua, which reloads the fonts at the real height. That is why those workarounds fix it.
+
+It isn't caused by Wayland or by a particular window manager. On Linux the game runs as an X11 app (through XWayland on a Wayland desktop) unless it's launched with `-Dzomboid.wayland=1`. Replaying the game's window calls with its own copy of GLFW gave it a stale 640x480 in every setup tested:
+
+| Setup | Actual window size at that moment | Size the game reads |
+|---|---|---|
+| X11 through XWayland, under KDE's KWin | 640x480 (KWin resizes it a few ms later) | 640x480 |
+| X11 server with no window manager | 2560x1440 | 640x480 |
+| Native Wayland (`-Dzomboid.wayland=1`), under KWin | 640x480 | 640x480 |
+
+Windows reports the resize straight away, which is presumably why Windows players don't see this.
+
+An [Indie Stone forum report from Build 42.3.0](https://theindiestone.com/forums/index.php?/topic/80481-4230-linux-fedora-41-game-always-starts-in-super-low-resolution-when-in-fullscreen-mode/) had fullscreen switching the whole monitor to 640x480 on several Linux desktops. The Indie Stone patched that in March 2025, but the stale 640x480 inside the game appears to have survived the patch.
 
 ## The fix
 
@@ -45,6 +57,11 @@ When it works, `~/Zomboid/console.txt` contains a line like:
 ```
 [LinuxUIScalingFix] UI was built for 640x480 (font size 1) but the screen is 2560x1440 (font size 3). Reloading Lua to rebuild the UI.
 ```
+
+## Known issues the mod doesn't fix
+
+- **The game starts minimized on KDE.** The game hides its window, switches it to fullscreen, then shows it again. Under KWin that briefly takes focus away from the window, and GLFW minimizes any fullscreen window that loses focus. Click the game in the taskbar to bring it back. Fixing this needs a change to the game's Java code, which a Lua mod can't make.
+- **`-Dzomboid.wayland=1` doesn't help.** When the game's window calls were replayed on native Wayland under KWin, the window stayed hidden after the fullscreen switch. With several monitors, GLFW also picks the first one rather than your primary, because Wayland has no primary monitor.
 
 ## Notes
 

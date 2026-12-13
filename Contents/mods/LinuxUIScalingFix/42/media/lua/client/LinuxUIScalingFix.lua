@@ -1,9 +1,12 @@
 --[[
     Linux UI Scaling Fix
 
-    On Linux the game goes fullscreen before the window manager has resized
-    the window, so for the whole loading screen it believes the screen is
-    640x480. With Font Size set to "Scale with window height", the fonts and
+    At startup the game switches its 640x480 window to fullscreen and
+    immediately reads the window size. On Linux that size only updates once
+    the game processes window events, which it hasn't done yet, so for the
+    whole loading screen the game believes the screen is 640x480. This
+    happens on X11 and Wayland alike, under any window manager. With Font
+    Size set to "Scale with window height", the fonts and
     every Lua UI that measures them are built for that height. On the first
     frame of the main menu the game picks up the real size (2560x1440, say)
     but never rebuilds the UI, so it stays small until something reloads Lua:
