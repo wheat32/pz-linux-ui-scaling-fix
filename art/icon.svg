@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Simplified poster for the mod list, where the game draws it at about 28px. -->
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2dbc8"/>
+      <stop offset="1" stop-color="#bfb69f"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2822"/>
+      <stop offset="1" stop-color="#0b110e"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M26 47 h12 l3 7 h-18 z" fill="#a9a08a"/>
+  <rect x="17" y="53" width="30" height="5" rx="2" fill="url(#bezel)" stroke="#6f6853" stroke-width="1"/>
+  <rect x="2.5" y="5.5" width="59" height="43" rx="5" fill="url(#bezel)" stroke="#6f6853" stroke-width="1"/>
+  <rect x="6.5" y="9.5" width="51" height="35" rx="2" fill="url(#screen)"/>
+
+  <text x="42" y="42" text-anchor="middle" font-family="Noto Sans Condensed Black, Noto Sans, DejaVu Sans" font-weight="900" font-size="38" fill="#f3efe2">A</text>
+  <path d="M11 39 L19.5 30.5" stroke="#c8352c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 24 L23.8 34.6 L15.4 26.2 Z" fill="#c8352c" stroke="#c8352c" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
